@@ -19,7 +19,7 @@ class DadJoke(BasePlugin):
             dad_joke_response = self.get_dad_joke()
         except Exception as e:
             logger.error(f"Failed to get dad joke: {str(e)}")
-            raise RuntimeError("Dad joke request failure, please check logs.")
+            raise RuntimeError(f"Dad joke request failure, please check logs. Error: {str(e)}")
 
         dimensions = device_config.get_resolution()
         if device_config.get_config("orientation") == "vertical":
