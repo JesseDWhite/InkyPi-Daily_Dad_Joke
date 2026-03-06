@@ -8,6 +8,7 @@ import requests
 import logging
 import textwrap
 import os
+from datetime import datetime
 
 logger = logging.getLogger(__name__)
 
@@ -20,10 +21,22 @@ def get_dad_joke():
     response.raise_for_status()
     return response.json()["joke"]
 
+def format_today():
+    today = datetime.today()
+
+    day = today.day
+
+    # Determine ordinal suffix
+    if 11 <= day <= 13:
+        suffix = "th"
+    else:
+        suffix = {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
+
+    return today.strftime(f"%A {day}{suffix}, %Y")
+
 class DadJoke(BasePlugin):
     def generate_image(self, settings, device_config):
-        title = settings.get("title")
-
+        title = format_today()
         try:
             dad_joke_response = get_dad_joke()
         except Exception as e:
