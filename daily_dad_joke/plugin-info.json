@@ -1,0 +1,6 @@
+{
+  "display_name": "Daily Dad Joke",
+  "id": "daily_dad_joke",
+  "class": "DadJoke",
+  "repository": "https://github.com/JesseDWhite/IkyPi-Daily-Dad-Joke.git"
+}
